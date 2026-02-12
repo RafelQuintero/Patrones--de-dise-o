@@ -44,20 +44,45 @@ class MenuItem implements MenuComponent {
 // 3. Clase MenuCategory
 // Representa una categoría de menú que puede contener otros ítems o subcategorías.
 class MenuCategory implements MenuComponent {
-  // TODO: Crear dos propiedades privadas: name y items
-  // Name sting y items arreglo de MenuComponent
-  // Name es recibida en el constructor, items se inicializa como un arreglo vacío
+  //TODO: Crear las propiedad privadas; name;string y items , listo
+  // Cradas las dos prproiedades privadas:Name sting y items arreglo de MenuComponent.lsto
+  private name: string;
+  private items: MenuComponent[] = []; //el items es un arreglo y lo inicalizo vacio y del 
+                                      //tipo   MenuComponent que es del 
+                                      // tipo Array<MenuComponent>
+   //TODO:creamos el constructor. Listo
+  // Name es recibida en el constructor, items se inicializa como un arreglo vacío,Listo
+   constructor(name:string){
+    this.name = name;
+   }
+ 
+ 
+ 
+ 
+ 
+   //TODO: Sobrecarga de operadores - Item puede ser MenuComponent o un arreglo de MenuComponent
 
-  //TODO: Sobrecarga de operadores - Item puede ser MenuComponent o un arreglo de MenuComponent
-  add(item: unknown): void {
-    // TODO: Implementar la sobrecarga de operadores
-    throw new Error('Method not implemented.');
-  }
+    add(item: MenuComponent | MenuComponent[]): void {
+    // TODO: Implementar la sobrecarga de operadores, Listos
+    if (Array.isArray(item)) { //verificamos si es un arreglo el item
+                              //  nosotros usamos Array.isArray
+          this.items.push(...(item as MenuComponent[])); //desempaquetamos el arreglo 
+                                                         // y lo agregamos a items
+       return;   // al terminar retornamos y ASÍ NO  tengo que utiLizar el else                                              
+       }
+          this.items.push(item as MenuComponent); //si no es un arreglo, lo agregamos directamente,
+    } 
 
   showDetails(indent: string = ''): void {
     console.log(`%c${indent}+ ${this.name}`, COLORS.blue);
-    // TODO: Implementar foreach
+    // TODO: Implementar.listo
+    // Hacemos un recorrido por los items y llamamos recursivamente a showDetails,CON SU INDENTACIÓN + UN ESPACIO.LISTO
+    this.items.forEach((item) => {
+      item.showDetails(indent + '  ');
+    });
   }
+
+
 }
 
 // 4. Código Cliente para Probar el Composite

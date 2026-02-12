@@ -11,23 +11,25 @@ import { COLORS } from '../helpers/colors.ts';
 
 // 1. Clase que representa el tipo de bala - BulletType (Flyweight)
 class BulletType {
-  private name: string;
-  private damage: number;
-  private color: string;
+  private name: string;  //es el nombre de la bala (Buller).
+  private damage: number;  //es un nureo que especifica que tipoo de daño hace la bala
+  private color: string;  //es el color que tiene la bala.
 
   constructor(name: string, damage: number, color: string) {
-    this.name = name;
-    this.damage = damage;
-    this.color = color;
+    this.name = name;  //hacemos referenca¿ia al nombre y se e asigna el nombre que viene en el argumento del constructor..
+    this.damage = damage; //iden que el daño que se asigna al damage que viene en el argumento del constructor.
+    this.color = color; //iden que el color que se asigna al color que viene en el argumento del constructor..
   }
-
+  // Métodos para obtener la información del tipo de bala.
   getName(): string {
     return this.name;
   }
-
+ //métodos para obtener la información del tipo de bala, como el daño.
   getDamage(): number {
     return this.damage;
   }
+
+  //Métodos para obtener la información del tipo de bala, como el color.
 
   getColor(): string {
     return this.color;
@@ -38,17 +40,31 @@ class BulletType {
 class BulletTypeFactory {
   private bulletTypes: Record<string, BulletType> = {};
 
+  
+  // TODO: Implementar un método para obtener un tipo de bala
   getBulletType(name: string, damage: number, color: string): BulletType {
-    // TODO: Implementar un método para obtener un tipo de bala
-    // Si no existe el tipo de bala, crearlo y guardarlo en la lista de tipos de bala
-    // Si existe el tipo de bala, devolverlo
 
     // TODO: El key, debería de ser un identificador único para cada tipo de bala
     // name-damage-color
+   
+    //creamos na variable donde  la llamaremos  bulletkey; donde de especifica el name, damege y el color de la bala.
+    const bulletkey = `${name}-${damage}-${color}`;
 
-    throw new Error('Method not implemented.');
+    
+    // Si no existe ese tipo de bala, crearlo y guardarlo en la lista de tipos de bala
+    if (!this.bulletTypes[bulletkey]) {
+      console.log(`%c Creando nuevo tipo de bala: ${bulletkey}`,COLORS.red);
+      this.bulletTypes[bulletkey] = new BulletType(name, damage, color);
+    }
+    // Si existe el tipo de bala, devolverlo
+    return this.bulletTypes[bulletkey];
   }
-}
+
+
+
+  }
+
+
 
 // 3. Clase que representa una Bala - Bullet
 class Bullet {
@@ -63,6 +79,7 @@ class Bullet {
     this.direction = direction;
     this.bulletType = bulletType;
   }
+ //metodo par mostrar la información de la bala, como el tipo de bala, las coordenadas, la dirección, el daño y el color..
 
   display(): void {
     const text = `

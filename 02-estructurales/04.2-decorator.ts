@@ -24,38 +24,59 @@ interface Character {
 class BasicCharacter {
   // TODO: Implementar los métodos de la interfaz
   // getDescription: return 'Personaje básico';
+  getDescription(): string {
+    return 'Personaje básico';
+  }
+
   // TODO: Implementar los métodos de la interfaz
   // getStats: return { attack: 10, defense: 10 };
+  getStats(): { attack: number; defense: number } {
+    return { attack: 10, defense: 10 }; //estas son las puntuacions iniciales,
+  }
+
 }
 
 // 3. Clase Decoradora CharacterDecorator
 // Actúa como base para los decoradores específicos
 abstract class CharacterDecorator implements Character {
-  // Protected para que las clases hijas puedan acceder a la propiedad
+  // ?👉 IMPORTANTE: Diferecnia entre private y protected. 
+  
   // Private no permitiría que las clases hijas accedan a la propiedad
-  // TODO: Definir la propiedad protected character de tipo Character
+  // ?📝 NOTA:  Protected para que las clases hijas puedan acceder a la propiedad
+  protected character: Character;
+  
+  //? 📝 NOTA: Definir el constructor que recibe un personaje de tipo Character
+  constructor(character: Character) {
+    this.character = character;
+  }
 
-  // TODO: Definir el constructor que recibe un personaje de tipo Character
 
   // TODO: Implementar los métodos de la interfaz Character, pero retornando
-  // la descripción y estadísticas del personaje decorado
+  // TODO:Implementamos el método getDescription() para retornar la descripción del personaje base.
   getDescription(): string {
-    throw new Error('Method not implemented.');
+    return this.character.getDescription(); //accedemos a la descripcion del personaje base 
+
+
   }
 
-  // TODO: Implementar los métodos de la interfaz Character
+  // TODO: Implemnentamos el método geteStats() para retornar las stats del personaje base.
   getStats(): { attack: number; defense: number } {
-    throw new Error('Method not implemented.');
+
+    return this.character.getStats(); //accedemos las stats del personaje base
+    
   }
 }
+
 
 // 4. Decorador Concreto HelmetDecorator
 // Añade un casco que aumenta la defensa en +5
 class HelmetDecorator extends CharacterDecorator {
+  //e codigo de abajo esel decorador concreto que añade un casco
   override getDescription(): string {
     return this.character.getDescription() + '\n * con Casco';
   }
-
+ //el codigo de abjo es el decorador concreto que añade un status
+ // de puntuacion por haber añdido un casco
   override getStats(): { attack: number; defense: number } {
     const stats = this.character.getStats();
     return { attack: stats.attack, defense: stats.defense + 5 };
@@ -65,10 +86,12 @@ class HelmetDecorator extends CharacterDecorator {
 // 5. Decorador Concreto ShieldDecorator
 // Añade un escudo que aumenta la defensa en +10
 class ShieldDecorator extends CharacterDecorator {
+  //e codigo de abajo esel decorador concreto que añade un escudo
   override getDescription(): string {
     return this.character.getDescription() + '\n * con Escudo';
   }
-
+ //el codigo de abjo es el decorador concreto que añade un status,con ua puntuacion por
+  // haber añdido un escudo.
   override getStats(): { attack: number; defense: number } {
     const stats = this.character.getStats();
     return { attack: stats.attack, defense: stats.defense + 10 };
@@ -90,8 +113,23 @@ class SwordDecorator extends CharacterDecorator {
 
 // TODO: Crear un nuevo decorador que añada un anillo que aumenta el ataque en +3
 // class RingDecorator ...
+class RingDecorator extends CharacterDecorator {
+  //e codigo de abajo es el decorador concreto que añade un anillo
+  override getDescription(): string {
+    return this.character.getDescription() + '\n * con Anillo';
+  }
+
+  //el codigo de abjo es el decorador concreto que añade un status,
+  // con ua puntuacion por obtener un anillo  
+  override getStats(): { attack: number; defense: number } {
+    const stats = this.character.getStats();
+    return { attack: stats.attack + 3, defense: stats.defense };
+  }
+
+}
 
 // 7. Código Cliente para Probar el Decorador
+//utilizando la funcion main para probar el patron decorador.
 
 function main() {
   // Crear un personaje básico
