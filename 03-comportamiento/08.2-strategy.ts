@@ -41,7 +41,6 @@
         para calcular los impuestos.
  */
 
-import { COLORS } from '../helpers/colors.ts';
 
 // Interfaz Strategy
 interface TaxStrategy {
@@ -50,33 +49,48 @@ interface TaxStrategy {
 
 // Estrategia 1: Impuestos en USA
 class USATaxStrategy implements TaxStrategy {
-  // TODO: Implementar el método calculateTax = amount * 0.1
+  // TODO: Implementar el método calculateTax = amount * 0.1 , listo
+  calculateTax(amount: number): number {
+    
+    return amount * 0.1; // Impuesto del 10%
+  }
 }
 
 // Estrategia 2: Impuestos en Canada
 class CanadaTaxStrategy implements TaxStrategy {
-  // TODO: Implementar el método calculateTax = amount * 0.13
+  // TODO: Implementar el método calculateTax = amount * 0.13, listo
+  calculateTax(amount: number): number {
+    return amount * 0.13; // Impuesto del 13%
+  }
 }
 
 // Estrategia 3: Impuestos en Germany
 class GermanyTaxStrategy implements TaxStrategy {
-  // TODO: Implementar el método calculateTax = amount * 0.19
+  // TODO: Implementar el método calculateTax = amount * 0.19, listo
+  calculateTax(amount: number): number {
+    return amount * 0.19; // Impuesto del 19%
+  }
 }
 
-// Clase Contexto - TaxCalculator
+// Contexto: Clase que utiliza la estrategia para calcular impuestos
+
 class TaxCalculator {
   private strategy: TaxStrategy;
 
-  // TODO: Implementar el constructor recibiendo la estrategia a usar
+  //TODO: Implementar el constructor recibiendo la estrategia a usar , 
+  
+  constructor( strategy: TaxStrategy) {
+    this.strategy = strategy;
+  }
 
   // Cambiar la estrategia de cálculo de impuestos
-  setStrategy(strategy: TaxStrategy): void {
+  setStrategy(strategy:TaxStrategy): void {
     this.strategy = strategy;
   }
 
   // Calcular impuestos
   calculate(amount: number): number {
-    return this.strategy.calculateTax(amount);
+    return this.strategy.calculateTax(amount); //retorna un valor, calcualdo basandose en la estategía definidas
   }
 }
 
@@ -84,7 +98,9 @@ class TaxCalculator {
 function main(): void {
   const taxCalculator = new TaxCalculator(new USATaxStrategy());
 
-  console.log('%cCálculo de impuestos:\n', COLORS.red);
+  console.log(`Caculando el impuesto:\n `);
+  
+  
   console.log('USA: $', taxCalculator.calculate(100).toFixed(2));
 
   console.log('\nCambiando a estrategia para Canada...');

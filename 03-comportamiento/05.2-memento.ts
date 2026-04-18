@@ -15,10 +15,16 @@ import { COLORS } from '../helpers/colors.ts';
 
 // Clase Memento - DrawingMemento
 class DrawingMemento {
-  private shapes: string[];
+  private shapes: string[];  //? las figuras que se hagan,  estaran guardadas en un array de tipo caracteres
 
   constructor(shapes: string[]) {
     // Guardamos una copia de las figuras para evitar mutaciones
+    // ?👉 IMPORTANTE: Siempre que se crea un tipo de objeto que sea un memento, es importatnte siempre romper la referncia a los objetos
+                      // ? sobre todo en javascript ya que estos son pasado por referncia, Esto se debe hacer tanto 
+                      // ?en la asignacio "this.shapes = [...shapes]" , como a la hora de regeresarlo "getshapes(): string[] {
+                      // ? return [...this.shapes]     }     "
+                      //? ya que si modifico accidentalmentes estos shapes, estaría modificandos esos mementoss y eso no deberí aocurrir.
+    
     this.shapes = [...shapes];
   }
 
@@ -45,7 +51,10 @@ class DrawingBoard {
   // Crear un Memento del estado actual de la pizarra
   save(): DrawingMemento {
     // TODO: Implementar el método save para guardar el estado actual
-    throw new Error('Method not implemented.');
+              //todo.- Listo
+    return new DrawingMemento(this.shapes);
+
+
   }
 
   // Restaurar el estado de la pizarra desde un Memento
@@ -60,15 +69,27 @@ class History {
   private mementos: DrawingMemento[] = [];
 
   // Guardar un Memento
-  // TODO: Implementar push para guardar en la historia
+  // TODO: Implementar push para guardar en la historial
+  //todo.- listo
   push(memento: DrawingMemento): void {
-    throw new Error('Method not implemented.');
+   
+    this.mementos.push(memento);//todo.- Guaramos la figura hecha utilzando el metoso push
+                                //todo.- por mdio del parametor memento, guardamos el historial.
+                                //todo.- en el array shapes[]
+
   }
 
   // Recuperar el último Memento
   // TODO: Implementar pop para recuperar el último memento
-  pop(): DrawingMemento | undefined {
-    throw new Error('Method not implemented.');
+  //todo.- listo
+  pop(): DrawingMemento | null{
+    return this.mementos.pop()?? null; //todo.- Aqui estamos eliminando 
+                                // todo.-el ultimo memento del array 
+                                // todo.- de mementos utilizando el método pop().
+                                //todo 👉 IMPORTANTE:  donde se colcó mull iva undefine , 
+                                // todo.- pero en el return this,mementos,Pop() se coloc colco un ternario y el null para eleiminar el error 
+                                //todo.- qu tyoescript me enviaba.
+                                
   }
 }
 

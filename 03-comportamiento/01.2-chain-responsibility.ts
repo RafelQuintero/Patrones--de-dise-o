@@ -44,30 +44,48 @@ abstract class BaseApprover implements Approver {
 
 class Supervisor extends BaseApprover {
   // TODO: Implementar el método approveRequest si el monto es menor o igual a 1000
-  // TODO: Si el monto es mayor a 1000, pasar la solicitud al siguiente aprobador
+
   override approveRequest(amount: number): void {
-    throw new Error('Method not implemented.');
+    if (amount <= 1000) {
+      console.log( `%cSupervisor aprobó la solicitud de $${amount}`, COLORS.green);
+      return;
+    }
+    // TODO: Si el monto es mayor a 1000, pasar la solicitud al siguiente aprobador
+    this.next(amount);
   }
 }
 
 class Manager extends BaseApprover {
   //TODO: Implementar el método approveRequest si el monto es menor o igual a 5000
-  // TODO: Si el monto es mayor a 5000, pasar la solicitud al siguiente aprobador
-
+  
   override approveRequest(amount: number): void {
-    throw new Error('Method not implemented.');
+    if (amount <= 5000) {
+      console.log( `\n%cManager aprobó la solicitud de $${amount}`, COLORS.orange);
+      return;
+    }
+    
+    // TODO: Si el monto es mayor a 5000, pasar la solicitud al siguiente aprobador
+    this.next(amount);  
   }
+
 }
 
 class Director extends BaseApprover {
-  // TODO: Implementar el método approveRequest si el monto
+  
+  override approveRequest(amount: number): void {
+    console.log( `\n%cDirector aprobó la solicitud de $${amount}\n`, COLORS.yellow);
+  } 
 }
 
 // 4. Código Cliente para probar la cadena de responsabilidad
 
 function main() {
+
+  //supervisor puede aprobar solicitudes de hasta $1000.
   const supervisor = new Supervisor();
+  // El manager puede aprobar  hasta $5000 
   const manager = new Manager();
+  // Y el directorpuede aprobar  cualquier monto mayor a $5000
   const director = new Director();
 
   // Configurar la cadena de responsabilidad

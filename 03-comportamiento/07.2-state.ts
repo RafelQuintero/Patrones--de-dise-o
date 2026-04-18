@@ -7,8 +7,9 @@
  * * y debe cambiar su comportamiento en tiempo de ejecución dependiendo de ese estado.
  */
 
-import { COLORS, sleep } from '../helpers/index.ts';
-
+import { sleep } from '../helpers/sleep.ts';
+import{ COLORS} from '../helpers/colors.ts';
+ 
 /**
  * !Objetivo:
  * Implementar el patrón State para simular el funcionamiento de una puerta
@@ -24,10 +25,10 @@ import { COLORS, sleep } from '../helpers/index.ts';
 
 // Interfaz State
 interface State {
-  name: string;
+  name: string; //Nombre del estado para mostrar en consola
 
-  open(): void;
-  close(): void;
+  open(): void; // Método para abrir la puerta
+  close(): void;  // Método para cerrar la puerta
 }
 
 // Clase Context - AutomaticDoor
@@ -61,9 +62,16 @@ class Closed implements State {
   private door: AutomaticDoor;
   public name: string;
 
+  constructor(door: AutomaticDoor) {
+    this.door = door;
+    this.name = 'Cerrada';
+  }
+
   open(): void {
     console.log('Abriendo la puerta...');
     // TODO: Implementar lógica para colocar el estado en abriendo la puerta (Opening)
+    this.door.setState(new Opening(this.door));
+
   }
 
   close(): void {
@@ -77,7 +85,9 @@ class Opening implements State {
   private door: AutomaticDoor;
 
   constructor(door: AutomaticDoor) {
-    //TODO: asignar door y name = Abriendo
+    //TODO: asignar door y name = Abriendo , LISTO
+    this.door =door;
+    this.name = 'Abriéndose....';
     this.afterOpen();
   }
 
@@ -85,7 +95,8 @@ class Opening implements State {
     await sleep(3000);
 
     console.log('La puerta se ha abierto.');
-    // TODO: Implementar lógica para abrir la puerta (Open)
+    // TODO: Implementar lógica para abrir la puerta (Open),LISTO
+    this.door.setState(new Open(this.door));
   }
 
   open(): void {
@@ -104,6 +115,7 @@ class Open implements State {
 
   constructor(door: AutomaticDoor) {
     this.name = 'Abierta';
+    this.door = door;
   }
 
   open(): void {
@@ -112,27 +124,42 @@ class Open implements State {
 
   close(): void {
     console.log('Cerrando la puerta...');
-    // TODO: Implementar lógica para cerrar la puerta (Closing)
+    // TODO: Implementar lógica para cerrar la puerta (Closing). LISTO
+    this.door.setState(new Closing(this.door));
+
   }
 }
 
 // Estado 4 - Cerrándose
 class Closing implements State {
   public name: string;
+ private  door: AutomaticDoor;
 
   constructor(door: AutomaticDoor) {
     this.door = door;
     this.name = 'Cerrándose';
+    this.afterClose();  //llamemos a la función que simula el tiempo de cierre de la puerta
+  }
+
+   private async afterClose() {
+    await sleep(4000);
+
+    console.log('La puerta se ha abierto.');
+    // TODO: Implementar lógica para abrir la puerta (Open),LISTO
+    this.door.setState(new Closed(this.door));
   }
 
   open(): void {
     console.log('Detectando movimiento. Abriendo la puerta nuevamente...');
-    //TODO: Implementar lógica para abrir la puerta (Opening)
+    //TODO: Implementar lógica para abrir la puerta (Opening), LISTO
+    this.door.setState(new Opening(this.door));
   }
 
   close(): void {
     console.log('La puerta se ha cerrado.');
-    // TODO: Implementar lógica para cerrar la puerta (Closed)
+    // TODO: Implementar lógica para cerrar la puerta (Closed), listo 
+    this.door.setState(new Closed(this.door));
+
   }
 }
 

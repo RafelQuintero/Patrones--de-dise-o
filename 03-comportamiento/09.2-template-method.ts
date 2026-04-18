@@ -40,15 +40,17 @@
 
 import { COLORS } from '../helpers/colors.ts';
 
-// Clase Base - RoomCleaning
+// Clase Base -  es la clase abstracta que define el algoritmo general de limpieza
+//  y contiene el método plantilla (template method) que define el flujo general del proceso de limpieza.  
 abstract class RoomCleaning {
   // Método plantilla: define el flujo general
   cleanRoom(): void {
-    this.enterRoom();
-    this.collectTrash();
-    this.specificCleaning(); // Este método hay que implementarlo
-    this.disinfectSurfaces();
-    this.exitRoom();
+    this.enterRoom(); // Paso común: entrar a la habitación
+    this.collectTrash(); // Paso común: recoger basura
+    this.specificCleaning(); // Paso específico: limpieza dependiendo del tipo de habitación,
+    //  hay que implementar este método en las subclases 
+    this.disinfectSurfaces(); // Paso común: desinfectar superficies
+    this.exitRoom(); // Paso común: salir de la habitación
 
     console.log('Limpieza terminada.\n');
   }
@@ -71,26 +73,43 @@ abstract class RoomCleaning {
   }
 
   // Método abstracto para limpieza específica
-  // TODO: Implementar el método specificCleaning en las subclases
+  // TODO: Implementar el método specificCleaning en las  , listo
+  // subclases para definir la limpieza específica de cada tipo de habitación.
+  protected abstract specificCleaning(): void;
+  
   // protected abstract? ambas?
 }
 
 // Subclase - HotelRoomCleaning
 class HotelRoomCleaning extends RoomCleaning {
-  // TODO: Implementar método específico
-  // Mensaje: 'Haciendo las camas y reponiendo artículos de baño.'
+  // TODO: Implementar método específicolisto
+  protected override specificCleaning(): void {
+    // Mensaje: 'Haciendo las camas y reponiendo artículos de baño.'
+ console.log('Haciendo las camas y reponiendo artículos de baño.');
+
+  }
 }
 
 // Subclase - ConferenceRoomCleaning
 class ConferenceRoomCleaning extends RoomCleaning {
-  // TODO: Implementar método específico
-  // Mensaje: 'Limpiando mesas y organizando sillas.'
+  // TODO: Implementar método específico, listo
+  protected override specificCleaning(): void {
+
+    // Mensaje: 'Limpiando mesas y organizando sillas.'
+    console.log('Limpiando mesas y organizando sillas.');
+
+  }
 }
 
 // Subclase - OfficeCleaning
 class OfficeCleaning extends RoomCleaning {
-  // TODO: Implementar método específico
-  // Mensaje: 'Limpiando escritorios y organizando documentos.'
+  // TODO: Implementar método específico, listo 
+  protected override specificCleaning(): void {
+    // Mensaje: 'Limpiando escritorios y organizando documentos.'
+    console.log('Limpiando escritorios y organizando documentos.');
+  
+  }
+
 }
 
 // Código Cliente

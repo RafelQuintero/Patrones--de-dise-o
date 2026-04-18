@@ -36,13 +36,32 @@ class ControlTower {
   private airplanes: Airplane[] = [];
 
   // Registrar un avión en la torre de control
-  // TODO: Implementar el método registerAirplane
+  // TODO: Implementar el método registerAirplane, listo.
+  
   // registerAirplane(airplane: Airplane)
+  reisterAirplane(airplane: Airplane): void {
+    this.airplanes.push(airplane);
+  }
+
+
 
   // Enviar un mensaje de un avión a todos los demás
-  //TODO: Implementar el método sendMessage
+  //TODO: Implementar el método , listo|
   // sendMessage(sender: Airplane, message: string): void
+  sendMessage(sender: Airplane, message:string):void
+{
+  //priemro debemos excluir al remitente del mensaje
+  // this.airplanes.forEach(airplane => {
+  //   if (airplane !== sender) {
+  //     airplane.receiveMessage(sender, message);
+  //   }
+  // });
+//todo.-: hagamos mas optimizado la exclision del remitente por medio del metodo filter
+  this.airplanes.filter(airplane => airplane !== sender)
+  .forEach(airplane => airplane.receiveMessage(sender, message)); // todo.-: Excluye al remitente y envía el mensaje a los demás aviones  
+  
 
+}
   // Coordinación de aterrizaje
   requestLanding(sender: Airplane): void {
     console.log(
@@ -75,7 +94,11 @@ class Airplane {
     this.id = id;
     this.controlTower = controlTower;
 
-    // TODO: Registrar el avión en la torre de control
+    // TODO: Registrar el avión en la torre, listo 
+    // control al crear una instancia de Airplane que estoy mandando a llamar el metodo registerAirplane, y lo hago con el this
+    //  para referirme a la instancia actual de Airplane, listo.
+    this.controlTower.reisterAirplane(this);
+
   }
 
   getId(): string {
@@ -86,7 +109,9 @@ class Airplane {
   requestLanding(): void {
     console.log(`${this.id} solicita permiso para aterrizar.`);
 
-    // TODO: Solicitar aterrizaje a la torre de control
+    // TODO: Solicitar aterrizaje a la torre de control, listo
+    this.controlTower.requestLanding(this);
+
   }
 
   // Solicitar despegue a la torre de control
@@ -94,6 +119,7 @@ class Airplane {
     console.log(`${this.id} solicita permiso para despegar.`);
 
     // TODO: Solicitar despegue a la torre de control
+    this.controlTower.requestTakeoff(this);
   }
 
   // Recibir mensaje de otros aviones
